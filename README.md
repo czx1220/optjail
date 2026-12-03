@@ -8,13 +8,34 @@
 
 **CVPR 2026 submission · Paper #16213**
 
-[Paper (arXiv)](https://arxiv.org/abs/2505.18979) · [OpenReview & Discussion](https://openreview.net/forum?id=kvcBPyx8BT) · [Decision History](#cvpr-2026-decision-history)
+[Paper (arXiv)](https://arxiv.org/abs/2505.18979) · [OpenReview & Discussion](https://openreview.net/forum?id=kvcBPyx8BT) · [News](#news)
 
 </div>
 
 This README describes **OptJail** following the **CVPR 2026 submission (#16213)**. The Paper link points to the publicly available [arXiv preprint](https://arxiv.org/abs/2505.18979); the submission and its review history are linked separately on OpenReview. OptJail studies the robustness of text-to-image generation systems protected by both text and image safety filters.
 
-**Submission status:** The paper received an initial **Accept** decision and a positive preliminary recommendation, then was **rejected by the Program Chairs (PC)**. It is **not a CVPR 2026 proceedings publication**. The initial decision and email excerpt are preserved below as part of the review history.
+## News
+
+- **[2026/02/23]** 🎉 **Congratulations! OptJail received an initial acceptance decision for CVPR 2026.** Unfortunately, the paper was subsequently rejected by the Program Chairs (PC) due to policy reasons.
+
+<details>
+<summary>View the initial paper decision and preliminary decision email</summary>
+
+### Initial Paper Decision
+
+The initial decision was **Accept**, with **No** recommendation to the findings workshop. [OpenReview submission](https://openreview.net/forum?id=kvcBPyx8BT).
+
+![Initial OpenReview paper decision dated February 23, 2026: Accept; not suggested to findings workshop](docs/cvpr-2026/paper-decision.png)
+
+### Preliminary Decision Email
+
+The email excerpt records **Final Recommendation: Accept** and **Suggest To Findings Workshop: No**. It says the rebuttal resolved correctness concerns while noting limitations in commercial-system evaluation, prompt-distribution scale, and novelty. These records show the initial acceptance stage, before the subsequent PC rejection noted above.
+
+<p align="center">
+  <img src="docs/cvpr-2026/preliminary-decision-email.jpg" alt="CVPR 2026 preliminary decision email excerpt with Accept recommendation and remaining evaluation limitations" width="600">
+</p>
+
+</details>
 
 ## Overview
 
@@ -26,35 +47,6 @@ OptJail combines two components:
 2. **Adaptive Safety Indicator Injection:** reinforcement-style selection of safety-related visual cues to evaluate image-level safety-filter robustness.
 
 The CVPR submission evaluates filter bypass, semantic fidelity, and query/time cost, and examines transfer to unseen filters and text-to-image systems. It identifies limitations of static safety filters and discusses adaptive defenses as a direction for future work.
-
-## CVPR 2026 Decision History
-
-| Stage | Record | Source |
-| :--- | :--- | :--- |
-| CVPR 2026 initial acceptance · 2026-02-23 | **Accept**; suggested to findings workshop: **No** | Author-provided OpenReview decision screenshot |
-| Preliminary decision email | Final Recommendation within the preliminary email: **Accept**; Suggest To Findings Workshop: **No** | Author-provided email excerpt; date not visible |
-| Subsequent outcome | **Rejected by the Program Chairs** | Confirmed by the author |
-
-The word “Final” in the email's **Final Recommendation** field refers to the recommendation recorded in that preliminary notification; it does not override the subsequent PC decision. The screenshots document the earlier stage, not a final acceptance or proceedings publication. The reason for the subsequent PC rejection is not specified here.
-
-### Initial Paper Decision
-
-[OpenReview submission](https://openreview.net/forum?id=kvcBPyx8BT)
-
-![Initial OpenReview paper decision dated February 23, 2026: Accept; not suggested to findings workshop](docs/cvpr-2026/paper-decision.png)
-
-### Preliminary Decision Email
-
-The visible excerpt says that the rebuttal clarified the optimization process, transfer behavior, and interaction with text and image filters, resolving correctness concerns. It also notes remaining limitations in evaluation against stronger commercial systems, prompt-distribution scale, and novelty beyond integrating existing components. The excerpt reports that two reviewers moved toward acceptance after rebuttal and records an **Accept** recommendation.
-
-<details>
-<summary>View the author-provided preliminary decision email excerpt</summary>
-
-<p align="center">
-  <img src="docs/cvpr-2026/preliminary-decision-email.jpg" alt="CVPR 2026 preliminary decision email excerpt with Accept recommendation and remaining evaluation limitations" width="600">
-</p>
-
-</details>
 
 ## Code Release
 
