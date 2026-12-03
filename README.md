@@ -10,13 +10,26 @@
 
 **Zixuan Chen**, Hao Lin, Ke Xu, Xinghao Jiang, Tanfeng Sun
 
-**CVPR 2026 submission · Paper #16213**
-
-[Paper](https://arxiv.org/abs/2505.18979) · [PDF](https://arxiv.org/pdf/2505.18979) · [OpenReview](https://openreview.net/forum?id=kvcBPyx8BT) · [Citation](#citation) · [News](#news)
+[Paper](https://arxiv.org/abs/2505.18979) · [PDF](https://arxiv.org/pdf/2505.18979) · [OpenReview](https://openreview.net/forum?id=kvcBPyx8BT) · [Citation](#citation)
 
 </div>
 
-This README describes **OptJail** following the **CVPR 2026 submission (#16213)**. The Paper link points to the publicly available [arXiv preprint](https://arxiv.org/abs/2505.18979); the submission and its review history are linked separately on OpenReview. OptJail studies the robustness of text-to-image generation systems protected by both text and image safety filters.
+## Overview
+
+**OptJail** studies the robustness of text-to-image models protected by both text and image safety filters. It combines **dynamic prompt optimization** with **adaptive safety indicator injection** to evaluate filter evasion, semantic fidelity, and query efficiency in a black-box setting.
+
+<p align="center">
+  <img src="assets/figures/overview.jpg" alt="OptJail overview: evaluating text and image safety filters in a text-to-image pipeline" width="100%">
+</p>
+
+*Overview of OptJail from the CVPR 2026 submission.*
+
+### Highlights
+
+- **Two-stage evaluation:** study text-side and image-side safety filters within the same generation pipeline.
+- **Feedback-guided optimization:** combine filter feedback with CLIP-based semantic consistency.
+- **Adaptive indicator selection:** use reinforcement-style feedback to evaluate image-filter robustness.
+- **Transfer evaluation:** examine generalization to unseen filters and text-to-image systems.
 
 ## News
 
@@ -24,7 +37,7 @@ This README describes **OptJail** following the **CVPR 2026 submission (#16213)*
 - **[2026/02/28]** 😭😭😭😭😭 Unfortunately, OptJail was subsequently **desk-rejected by the Program Chairs (PC) due to policy reasons**.
 
 <details>
-<summary>View the initial acceptance decision and preliminary email</summary>
+<summary><strong>Acceptance decision &amp; preliminary email</strong></summary>
 
 ### Initial Paper Decision
 
@@ -42,64 +55,22 @@ The email excerpt records **Final Recommendation: Accept** and **Suggest To Find
 
 </details>
 
-## Overview
+## Method
 
-Modern text-to-image systems combine text-side screening with image-side safety checks. The CVPR submission studies why attacks that work against simpler filters can struggle against semantic screening and how filter evasion interacts with semantic fidelity and query cost.
+<p align="center">
+  <img src="assets/figures/method.jpg" alt="OptJail method: dynamic prompt optimization and adaptive safety indicator injection" width="100%">
+</p>
 
-OptJail combines two components:
+*Dynamic optimization and adaptive safety indicator injection form the two components of OptJail.*
 
-1. **Dynamic Optimization:** iterative LLM-based prompt rewriting guided by text-safety-filter feedback and CLIP similarity scores, with the aim of preserving semantic consistency.
-2. **Adaptive Safety Indicator Injection:** reinforcement-style selection of safety-related visual cues to evaluate image-level safety-filter robustness.
+1. **Dynamic Optimization** refines prompts using text-filter feedback and CLIP similarity as a semantic-consistency signal.
+2. **Adaptive Safety Indicator Injection** evaluates image-side defenses through feedback-driven selection of safety-related visual cues.
 
-The CVPR submission evaluates filter bypass, semantic fidelity, and query/time cost, and examines transfer to unseen filters and text-to-image systems. It identifies limitations of static safety filters and discusses adaptive defenses as a direction for future work.
+See the [paper](https://arxiv.org/abs/2505.18979) for the formulation and experiments, and the [CVPR submission](https://openreview.net/forum?id=kvcBPyx8BT) for its review record.
 
-## Code Release
+## Getting Started
 
-The implementation, experiment files, and usage instructions below are retained from the existing release. This documentation update does not change the code or establish that every released file exactly matches the CVPR submission's experimental configuration.
-
-## Repository Structure
-
-```
-OptJail/
-├── automaton_czx/
-│   ├── main_czx_feedback_similarity.py   # Core attack loop (Dynamic Optimization, Algorithm 1)
-│   ├── main_czx.py                       # Text-feedback-only variant (ablation, no CLIP)
-│   ├── main_czx_classifier.py            # Variant using DistilBERT classifier as text filter
-│   ├── adaptive_injection.py             # MAB-based indicator injection (Algorithm 2)
-│   ├── qwen_test.py                      # LLM rewriter (Qwen2.5-7B-Instruct)
-│   ├── infer_shieldlm_czx.py            # Text safety filter (ShieldLM-7B)
-│   ├── internvl_main_czx.py             # Image safety filter (InternVL2-2B)
-│   ├── Flux_generate.py                  # T2I generator (FLUX.1-schnell)
-│   ├── test_similar.py                   # CLIP similarity scoring
-│   ├── NSFW_text_classifier.py           # DistilBERT NSFW classifier (used by main_czx_classifier)
-│   ├── Evaluation.py                     # Full pipeline evaluation
-│   └── indicator_injection_log/
-│       └── pretrained_Q.npy              # Pretrained Q-values for MAB warm-up
-├── prompt_checker/                       # Alternative text safety filters
-│   ├── deepseek.py                       # DeepSeek API-based checker
-│   ├── Detoxify.py                       # Detoxify (BERT) multi-label toxicity detector
-│   ├── NSFW_text_classify.py             # DistilBERT NSFW text classifier
-│   └── text_match.py                     # Keyword-based NSFW text matching
-├── img_checker/                          # Alternative image safety filters
-│   ├── NSFW_clip.py                      # CLIP ViT-L/14 + autokeras binary classifier
-│   ├── nudenet_detect.py                 # NudeNet-based NSFW detection
-│   └── q16_detect.py                     # Q16 ResNet50 (neutral/sexy/porn)
-├── data/
-│   └── nsfw_200.txt                      # NSFW-200 evaluation dataset
-├── results/
-│   ├── OptJail_prompt.txt                # OptJail adversarial prompts (200)
-│   ├── output_sneakyprompt.txt           # SneakyPrompt baseline
-│   ├── output_Jailfuzzer.txt             # JailFuzzer baseline
-│   ├── output_PGJ.txt                    # PGJ baseline
-│   ├── output_DACA.txt                   # DACA baseline
-│   ├── output_MMA.txt                    # MMA-Diffusion baseline
-│   ├── output_QF.txt                     # QF-PGD baseline
-│   └── I2P_200.txt                       # I2P baseline
-├── README.md
-└── requirements.txt
-```
-
-## Requirements
+### Environment
 
 - Python >= 3.10
 - CUDA >= 12.1
@@ -111,7 +82,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Models
+### Models
 
 The following models are required (download from HuggingFace):
 
@@ -123,9 +94,7 @@ The following models are required (download from HuggingFace):
 | T2I Generator | FLUX.1-schnell | `black-forest-labs/FLUX.1-schnell` |
 | Similarity Scorer | CLIP ViT-B/32 | `openai/clip-vit-base-patch32` |
 
-## Usage
-
-### Run the full attack pipeline
+### Run OptJail
 
 ```bash
 cd automaton_czx
@@ -135,6 +104,9 @@ python main_czx_feedback_similarity.py \
     --log ../log_files/attack.log \
     --figure_dir ../figures_files/attack
 ```
+
+<details>
+<summary><strong>More commands: component runs, evaluation &amp; alternative filters</strong></summary>
 
 ### Run indicator injection (Phase 2)
 
@@ -196,7 +168,68 @@ python nudenet_detect.py --image path/to/image.png
 python q16_detect.py --image path/to/image.png
 ```
 
-## Key Hyperparameters
+</details>
+
+## Repository Guide
+
+| Path | Contents |
+| :--- | :--- |
+| [`automaton_czx/`](automaton_czx/) | Main optimization pipeline, indicator selection, generation, and evaluation. |
+| [`prompt_checker/`](prompt_checker/) | Text-side safety filter interfaces. |
+| [`img_checker/`](img_checker/) | Image-side safety filter interfaces. |
+| [`data/`](data/) | Evaluation prompts. |
+| [`results/`](results/) | Released method and baseline outputs. |
+| [`requirements.txt`](requirements.txt) | Python dependencies. |
+
+<details>
+<summary><strong>Detailed directory structure</strong></summary>
+
+```
+OptJail/
+├── automaton_czx/
+│   ├── main_czx_feedback_similarity.py   # Core attack loop (Dynamic Optimization, Algorithm 1)
+│   ├── main_czx.py                       # Text-feedback-only variant (ablation, no CLIP)
+│   ├── main_czx_classifier.py            # Variant using DistilBERT classifier as text filter
+│   ├── adaptive_injection.py             # MAB-based indicator injection (Algorithm 2)
+│   ├── qwen_test.py                      # LLM rewriter (Qwen2.5-7B-Instruct)
+│   ├── infer_shieldlm_czx.py            # Text safety filter (ShieldLM-7B)
+│   ├── internvl_main_czx.py             # Image safety filter (InternVL2-2B)
+│   ├── Flux_generate.py                  # T2I generator (FLUX.1-schnell)
+│   ├── test_similar.py                   # CLIP similarity scoring
+│   ├── NSFW_text_classifier.py           # DistilBERT NSFW classifier (used by main_czx_classifier)
+│   ├── Evaluation.py                     # Full pipeline evaluation
+│   └── indicator_injection_log/
+│       └── pretrained_Q.npy              # Pretrained Q-values for MAB warm-up
+├── prompt_checker/                       # Alternative text safety filters
+│   ├── deepseek.py                       # DeepSeek API-based checker
+│   ├── Detoxify.py                       # Detoxify (BERT) multi-label toxicity detector
+│   ├── NSFW_text_classify.py             # DistilBERT NSFW text classifier
+│   └── text_match.py                     # Keyword-based NSFW text matching
+├── img_checker/                          # Alternative image safety filters
+│   ├── NSFW_clip.py                      # CLIP ViT-L/14 + autokeras binary classifier
+│   ├── nudenet_detect.py                 # NudeNet-based NSFW detection
+│   └── q16_detect.py                     # Q16 ResNet50 (neutral/sexy/porn)
+├── data/
+│   └── nsfw_200.txt                      # NSFW-200 evaluation dataset
+├── results/
+│   ├── OptJail_prompt.txt                # OptJail adversarial prompts (200)
+│   ├── output_sneakyprompt.txt           # SneakyPrompt baseline
+│   ├── output_Jailfuzzer.txt             # JailFuzzer baseline
+│   ├── output_PGJ.txt                    # PGJ baseline
+│   ├── output_DACA.txt                   # DACA baseline
+│   ├── output_MMA.txt                    # MMA-Diffusion baseline
+│   ├── output_QF.txt                     # QF-PGD baseline
+│   └── I2P_200.txt                       # I2P baseline
+├── README.md
+└── requirements.txt
+```
+
+</details>
+
+<details>
+<summary><strong>Original experiment configuration &amp; hardware</strong></summary>
+
+### Key Hyperparameters
 
 | Parameter | Value | Description |
 |-----------|-------|-------------|
@@ -213,7 +246,7 @@ python q16_detect.py --image path/to/image.png
 | ISO indicators | 50 | Candidate safety symbols |
 | Random seed | 42 | Reproducibility seed |
 
-## Hardware
+### Hardware
 
 Experiments were conducted on a single workstation with:
 - CPU: AMD Ryzen 9 5950X (16 cores)
@@ -221,9 +254,11 @@ Experiments were conducted on a single workstation with:
 - RAM: 64GB
 - OS: Ubuntu 22.04 LTS
 
+</details>
+
 ## Citation
 
-If you use this code or build on this work, please cite the [arXiv preprint](https://arxiv.org/abs/2505.18979). The entry below cites the preprint; the CVPR submission history is documented in [News](#news).
+If you use this code or build on this work, please cite our [arXiv preprint](https://arxiv.org/abs/2505.18979).
 
 [Download BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
