@@ -35,7 +35,6 @@
 
 ## News
 
-- **[2026/12/03]** 🛠️ Refreshed the project README with the CVPR-version overview, core figures, citation files, and decision timeline.
 - **[2026/05/23]** 📝 Updated the paper on [arXiv (v2)](https://arxiv.org/abs/2505.18979v2).
 - **[2026/04/19]** 💻 Initial code and experiment artifacts [uploaded to GitHub](https://github.com/czx1220/optjail/commit/03d8245a46b6d8973b14ae4e56791bcd2bc1635b).
 - **[2026/02/28]** 😭😭😭😭😭 Unfortunately, OptJail was subsequently **desk-rejected by the Program Chairs (PC) due to policy reasons**.
