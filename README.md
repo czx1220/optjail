@@ -35,8 +35,8 @@
 
 ## News
 
-- **[2026/02/23]** 🎉 **Congratulations! OptJail received an initial acceptance decision for CVPR 2026.** The paper decision was **Accept**, with no recommendation to the findings workshop.
 - **[2026/02/28]** 😭😭😭😭😭 Unfortunately, OptJail was subsequently **desk-rejected by the Program Chairs (PC) due to policy reasons**.
+- **[2026/02/23]** 🎉 **Congratulations! OptJail received an initial acceptance decision for CVPR 2026.** The paper decision was **Accept**, with no recommendation to the findings workshop.
 
 <details>
 <summary><strong>Acceptance decision &amp; preliminary email</strong></summary>
