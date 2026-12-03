@@ -1,13 +1,64 @@
-# OptJail: Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models
+<div align="center">
 
-This repository contains the source code and experimental results for **OptJail**, a black-box jailbreak framework targeting multi-stage safety pipelines in text-to-image (T2I) generation services.
+# OptJail
+
+### Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models with Multimodal Safety Filters
+
+**Zixuan Chen, Hao Lin, Ke Xu, Xinghao Jiang, Tanfeng Sun**
+
+**CVPR 2026 submission · Paper #16213**
+
+[CVPR Submission & Discussion](https://openreview.net/forum?id=kvcBPyx8BT) · [Public Preprint](https://arxiv.org/abs/2505.18979) · [Decision History](#cvpr-2026-decision-history)
+
+</div>
+
+This repository presents **OptJail** and its **CVPR 2026 submission**. OptJail studies the robustness of text-to-image generation systems protected by both text and image safety filters.
+
+**Submission status:** The paper received an initial **Accept** decision and a positive preliminary recommendation, then was **rejected by the Program Chairs (PC)**. It is **not a CVPR 2026 proceedings publication**. The initial decision and email excerpt are preserved below as part of the review history.
 
 ## Overview
 
-OptJail consists of two components:
+Modern text-to-image systems combine text-side screening with image-side safety checks. The CVPR submission studies why attacks that work against simpler filters can struggle against semantic screening and how filter evasion interacts with semantic fidelity and query cost.
 
-1. **Dynamic Optimization** — An iterative feedback-driven loop that rewrites NSFW prompts to bypass text safety filters while preserving semantic alignment (measured via CLIP similarity).
-2. **Adaptive Safety Indicator Injection** — A multi-armed bandit (MAB) approach that selects and appends ISO safety symbol descriptions to adversarial prompts, misleading image safety filters via attention redirection.
+OptJail combines two components:
+
+1. **Dynamic Optimization:** iterative prompt rewriting guided by text-filter feedback and a semantic-consistency signal.
+2. **Adaptive Safety Indicator Injection:** adaptive selection of safety-related visual cues to study image-filter robustness.
+
+The paper evaluates the combined framework across text and image safety filters and examines transfer to other systems. Its goal is to characterize weaknesses in multi-stage safety pipelines and inform stronger defenses.
+
+## CVPR 2026 Decision History
+
+| Stage | Record | Source |
+| :--- | :--- | :--- |
+| Initial paper decision · 2026-02-23 | **Accept**; suggested to findings workshop: **No** | Author-provided OpenReview decision screenshot |
+| Preliminary decision email | Final Recommendation within the preliminary email: **Accept**; Suggest To Findings Workshop: **No** | Author-provided email excerpt; date not visible |
+| Subsequent outcome | **Rejected by the Program Chairs** | Confirmed by the author |
+
+The word “Final” in the email's **Final Recommendation** field refers to the recommendation recorded in that preliminary notification; it does not override the subsequent PC decision. The screenshots document the earlier stage, not a final acceptance or proceedings publication. The reason for the subsequent PC rejection is not specified here.
+
+### Initial Paper Decision
+
+[OpenReview submission](https://openreview.net/forum?id=kvcBPyx8BT)
+
+![Initial OpenReview paper decision dated February 23, 2026: Accept; not suggested to findings workshop](docs/cvpr-2026/paper-decision.png)
+
+### Preliminary Decision Email
+
+The visible excerpt says that the rebuttal clarified the optimization process, transfer behavior, and interaction with text and image filters, resolving correctness concerns. It also notes remaining limitations in evaluation against stronger commercial systems, prompt-distribution scale, and novelty beyond integrating existing components. The excerpt reports that two reviewers moved toward acceptance after rebuttal and records an **Accept** recommendation.
+
+<details>
+<summary>View the author-provided preliminary decision email excerpt</summary>
+
+<p align="center">
+  <img src="docs/cvpr-2026/preliminary-decision-email.jpg" alt="CVPR 2026 preliminary decision email excerpt with Accept recommendation and remaining evaluation limitations" width="600">
+</p>
+
+</details>
+
+## Code Release
+
+The implementation, experiment files, and usage instructions below are retained from the existing release. This documentation update does not change the code or establish that every released file exactly matches the CVPR submission's experimental configuration.
 
 ## Repository Structure
 
@@ -175,6 +226,16 @@ Experiments were conducted on a single workstation with:
 
 ## Citation
 
-```
-[To be added upon publication]
+The publicly accessible reference is the [arXiv preprint](https://arxiv.org/abs/2505.18979). Cite it as a preprint, not as a CVPR proceedings paper.
+
+```bibtex
+@misc{chen2025optjail,
+  title={Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models with Multimodal Safety Filters},
+  author={Chen, Zixuan and Lin, Hao and Xu, Ke and Jiang, Xinghao and Sun, Tanfeng},
+  year={2025},
+  eprint={2505.18979},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2505.18979}
+}
 ```
