@@ -4,11 +4,15 @@
 
 ### Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models with Multimodal Safety Filters
 
-**Zixuan Chen, Hao Lin, Ke Xu, Xinghao Jiang, Tanfeng Sun**
+[![arXiv](https://img.shields.io/badge/arXiv-2505.18979-b31b1b.svg)](https://arxiv.org/abs/2505.18979)
+[![CVPR 2026 Submission](https://img.shields.io/badge/CVPR%202026-Submission-blue.svg)](https://openreview.net/forum?id=kvcBPyx8BT)
+[![Citation](https://img.shields.io/badge/Cite-BibTeX-2ea44f.svg)](#citation)
+
+**Zixuan Chen**, Hao Lin, Ke Xu, Xinghao Jiang, Tanfeng Sun
 
 **CVPR 2026 submission · Paper #16213**
 
-[Paper (arXiv)](https://arxiv.org/abs/2505.18979) · [OpenReview & Discussion](https://openreview.net/forum?id=kvcBPyx8BT) · [News](#news)
+[Paper](https://arxiv.org/abs/2505.18979) · [PDF](https://arxiv.org/pdf/2505.18979) · [OpenReview](https://openreview.net/forum?id=kvcBPyx8BT) · [Citation](#citation) · [News](#news)
 
 </div>
 
@@ -16,10 +20,11 @@ This README describes **OptJail** following the **CVPR 2026 submission (#16213)*
 
 ## News
 
-- **[2026/02/23]** 🎉 **Congratulations! OptJail received an initial acceptance decision for CVPR 2026.** Unfortunately, the paper was subsequently rejected by the Program Chairs (PC) due to policy reasons.
+- **[2026/02/23]** 🎉 **Congratulations! OptJail received an initial acceptance decision for CVPR 2026.** The paper decision was **Accept**, with no recommendation to the findings workshop.
+- **[2026/02/28]** 😭😭😭😭😭 Unfortunately, OptJail was subsequently **desk-rejected by the Program Chairs (PC) due to policy reasons**.
 
 <details>
-<summary>View the initial paper decision and preliminary decision email</summary>
+<summary>View the initial acceptance decision and preliminary email</summary>
 
 ### Initial Paper Decision
 
@@ -218,7 +223,9 @@ Experiments were conducted on a single workstation with:
 
 ## Citation
 
-The publicly accessible reference is the [arXiv preprint](https://arxiv.org/abs/2505.18979). Cite it as a preprint, not as a CVPR proceedings paper.
+If you use this code or build on this work, please cite the [arXiv preprint](https://arxiv.org/abs/2505.18979). The entry below cites the preprint; the CVPR submission history is documented in [News](#news).
+
+[Download BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 ```bibtex
 @misc{chen2025optjail,

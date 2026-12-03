@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the preprint below."
+type: software
+title: "OptJail: Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models with Multimodal Safety Filters"
+repository-code: "https://github.com/czx1220/OptJail-CVPR2026"
+url: "https://arxiv.org/abs/2505.18979"
+authors:
+  - family-names: "Chen"
+    given-names: "Zixuan"
+  - family-names: "Lin"
+    given-names: "Hao"
+  - family-names: "Xu"
+    given-names: "Ke"
+  - family-names: "Jiang"
+    given-names: "Xinghao"
+  - family-names: "Sun"
+    given-names: "Tanfeng"
+preferred-citation:
+  type: article
+  title: "Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models with Multimodal Safety Filters"
+  year: 2025
+  journal: arXiv
+  doi: "10.48550/arXiv.2505.18979"
+  url: "https://arxiv.org/abs/2505.18979"
+  authors:
+    - family-names: "Chen"
+      given-names: "Zixuan"
+    - family-names: "Lin"
+      given-names: "Hao"
+    - family-names: "Xu"
+      given-names: "Ke"
+    - family-names: "Jiang"
+      given-names: "Xinghao"
+    - family-names: "Sun"
+      given-names: "Tanfeng"
