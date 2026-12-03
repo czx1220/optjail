@@ -8,11 +8,11 @@
 
 **CVPR 2026 submission · Paper #16213**
 
-[CVPR Submission & Discussion](https://openreview.net/forum?id=kvcBPyx8BT) · [Public Preprint](https://arxiv.org/abs/2505.18979) · [Decision History](#cvpr-2026-decision-history)
+[Paper (arXiv)](https://arxiv.org/abs/2505.18979) · [OpenReview & Discussion](https://openreview.net/forum?id=kvcBPyx8BT) · [Decision History](#cvpr-2026-decision-history)
 
 </div>
 
-This repository presents **OptJail** and its **CVPR 2026 submission**. OptJail studies the robustness of text-to-image generation systems protected by both text and image safety filters.
+This README describes **OptJail** following the **CVPR 2026 submission (#16213)**. The Paper link points to the publicly available [arXiv preprint](https://arxiv.org/abs/2505.18979); the submission and its review history are linked separately on OpenReview. OptJail studies the robustness of text-to-image generation systems protected by both text and image safety filters.
 
 **Submission status:** The paper received an initial **Accept** decision and a positive preliminary recommendation, then was **rejected by the Program Chairs (PC)**. It is **not a CVPR 2026 proceedings publication**. The initial decision and email excerpt are preserved below as part of the review history.
 
@@ -22,16 +22,16 @@ Modern text-to-image systems combine text-side screening with image-side safety 
 
 OptJail combines two components:
 
-1. **Dynamic Optimization:** iterative prompt rewriting guided by text-filter feedback and a semantic-consistency signal.
-2. **Adaptive Safety Indicator Injection:** adaptive selection of safety-related visual cues to study image-filter robustness.
+1. **Dynamic Optimization:** iterative LLM-based prompt rewriting guided by text-safety-filter feedback and CLIP similarity scores, with the aim of preserving semantic consistency.
+2. **Adaptive Safety Indicator Injection:** reinforcement-style selection of safety-related visual cues to evaluate image-level safety-filter robustness.
 
-The paper evaluates the combined framework across text and image safety filters and examines transfer to other systems. Its goal is to characterize weaknesses in multi-stage safety pipelines and inform stronger defenses.
+The CVPR submission evaluates filter bypass, semantic fidelity, and query/time cost, and examines transfer to unseen filters and text-to-image systems. It identifies limitations of static safety filters and discusses adaptive defenses as a direction for future work.
 
 ## CVPR 2026 Decision History
 
 | Stage | Record | Source |
 | :--- | :--- | :--- |
-| Initial paper decision · 2026-02-23 | **Accept**; suggested to findings workshop: **No** | Author-provided OpenReview decision screenshot |
+| CVPR 2026 initial acceptance · 2026-02-23 | **Accept**; suggested to findings workshop: **No** | Author-provided OpenReview decision screenshot |
 | Preliminary decision email | Final Recommendation within the preliminary email: **Accept**; Suggest To Findings Workshop: **No** | Author-provided email excerpt; date not visible |
 | Subsequent outcome | **Rejected by the Program Chairs** | Confirmed by the author |
 
