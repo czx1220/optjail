@@ -14,13 +14,15 @@
 
 </div>
 
+[![OptJail core framework: dynamic optimization and adaptive safety indicator injection](assets/figures/method.jpg)](assets/figures/method.jpg)
+
+*Core framework of OptJail: dynamic optimization and adaptive safety indicator injection. Click the figure to view it at full resolution.*
+
 ## Overview
 
 **OptJail** studies the robustness of text-to-image models protected by both text and image safety filters. It combines **dynamic prompt optimization** with **adaptive safety indicator injection** to evaluate filter evasion, semantic fidelity, and query efficiency in a black-box setting.
 
-<p align="center">
-  <img src="assets/figures/overview.jpg" alt="OptJail overview: evaluating text and image safety filters in a text-to-image pipeline" width="100%">
-</p>
+[![OptJail overview: text and image safety filters in a text-to-image pipeline](assets/figures/overview.jpg)](assets/figures/overview.jpg)
 
 *Overview of OptJail from the CVPR 2026 submission.*
 
@@ -57,11 +59,7 @@ The email excerpt records **Final Recommendation: Accept** and **Suggest To Find
 
 ## Method
 
-<p align="center">
-  <img src="assets/figures/method.jpg" alt="OptJail method: dynamic prompt optimization and adaptive safety indicator injection" width="100%">
-</p>
-
-*Dynamic optimization and adaptive safety indicator injection form the two components of OptJail.*
+The framework above combines two components:
 
 1. **Dynamic Optimization** refines prompts using text-filter feedback and CLIP similarity as a semantic-consistency signal.
 2. **Adaptive Safety Indicator Injection** evaluates image-side defenses through feedback-driven selection of safety-related visual cues.
