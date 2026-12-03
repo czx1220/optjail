@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the preprint below."
 type: software
 title: "OptJail: Dynamic Optimization and Safety Indicator Injection for Jailbreaking Text-to-Image Models with Multimodal Safety Filters"
-repository-code: "https://github.com/czx1220/OptJail-CVPR2026"
+repository-code: "https://github.com/czx1220/optjail"
 url: "https://arxiv.org/abs/2505.18979"
 authors:
   - family-names: "Chen"
